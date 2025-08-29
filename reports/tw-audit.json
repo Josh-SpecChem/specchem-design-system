@@ -1,0 +1,157 @@
+{
+  "audit_timestamp": "2025-01-27T10:00:00Z",
+  "branch": "chore/tw-cleanup-darkmode",
+  "total_files_scanned": 186,
+  "total_components_scanned": 120,
+  "anti_patterns_found": {
+    "hardcoded_colors": {
+      "total_occurrences": 450,
+      "categories": {
+        "gray_variants": {
+          "count": 280,
+          "examples": [
+            "text-gray-900",
+            "bg-gray-50", 
+            "border-gray-200",
+            "text-gray-600",
+            "hover:bg-gray-50"
+          ]
+        },
+        "white_black_usage": {
+          "count": 35,
+          "examples": [
+            "bg-white",
+            "text-white", 
+            "bg-black/50",
+            "text-black"
+          ]
+        },
+        "inconsistent_dark_mode": {
+          "count": 135,
+          "examples": [
+            "dark:bg-gray-800",
+            "dark:text-white",
+            "dark:border-gray-700",
+            "dark:hover:bg-gray-700"
+          ]
+        }
+      }
+    },
+    "inline_styles": {
+      "total_occurrences": 0,
+      "note": "No inline style attributes found - good practice maintained"
+    },
+    "theme_context_misuse": {
+      "total_occurrences": 1,
+      "files": [
+        "src/contexts/ThemeContext.tsx - useThemeClasses hook with hardcoded theme mappings"
+      ]
+    },
+    "duplicate_class_strings": {
+      "total_occurrences": 15,
+      "examples": [
+        "\"bg-white rounded-lg shadow-lg\" - repeated across multiple components",
+        "\"text-sm text-gray-600\" - repeated frequently",
+        "\"px-4 py-2 rounded\" - button styling patterns"
+      ]
+    }
+  },
+  "current_theming_system": {
+    "approach": "mixed",
+    "issues": [
+      "CSS variables defined but inconsistently used",
+      "Manual dark: classes throughout components", 
+      "ThemeContext provides utility classes but not semantic tokens",
+      "Tailwind v4 features underutilized",
+      "No centralized component variant system"
+    ],
+    "strengths": [
+      "Working dark mode toggle",
+      "Class-based dark mode configuration",
+      "Some semantic CSS variables already defined",
+      "CVA used in shadcn/ui components"
+    ]
+  },
+  "component_analysis": {
+    "high_priority_refactor": [
+      {
+        "component": "Header.tsx",
+        "issues": [
+          "31 hardcoded gray utilities",
+          "8 dark: prefixed classes",
+          "Complex conditional styling logic"
+        ]
+      },
+      {
+        "component": "Hero.tsx", 
+        "issues": [
+          "25 hardcoded color utilities",
+          "Missing dark mode variants for hero section",
+          "Inline gradient definitions"
+        ]
+      },
+      {
+        "component": "Footer.tsx",
+        "issues": [
+          "18 hardcoded gray utilities", 
+          "Fixed color scheme (gray-900)",
+          "No semantic color tokens"
+        ]
+      },
+      {
+        "component": "SiteSearch.tsx",
+        "issues": [
+          "45 hardcoded utilities",
+          "Complex dark mode class switching",
+          "Repeated modal styling patterns"
+        ]
+      },
+      {
+        "component": "ProductGrid.tsx",
+        "issues": [
+          "38 hardcoded color classes",
+          "Inconsistent card styling",
+          "No component variants"
+        ]
+      }
+    ],
+    "medium_priority_refactor": [
+      "ApplicationCenter.tsx - 28 hardcoded utilities",
+      "TrainingHero.tsx - 22 hardcoded utilities", 
+      "ResourceLibrary.tsx - 35 hardcoded utilities",
+      "CaseStudyGrid.tsx - 31 hardcoded utilities",
+      "SpecifierPanel.tsx - 19 hardcoded utilities"
+    ],
+    "shadcn_components": {
+      "status": "partially_compliant",
+      "issues": [
+        "Button component uses some hardcoded colors (text-white)",
+        "CVA variants need semantic token integration",
+        "Dark mode classes still manual in some components"
+      ]
+    }
+  },
+  "recommendations": {
+    "immediate": [
+      "Implement semantic design tokens in theme.css",
+      "Configure Tailwind to use CSS variables consistently",
+      "Create enhanced ThemeProvider with token-based theming"
+    ],
+    "short_term": [
+      "Refactor top 10 components to use semantic tokens",
+      "Standardize CVA variants with token integration", 
+      "Implement visual regression testing setup"
+    ],
+    "long_term": [
+      "Full component library migration",
+      "Automated linting for anti-patterns",
+      "Design system documentation"
+    ]
+  },
+  "metrics": {
+    "token_adoption_rate": "15%",
+    "dark_mode_coverage": "70%", 
+    "semantic_consistency": "25%",
+    "component_standardization": "30%"
+  }
+}

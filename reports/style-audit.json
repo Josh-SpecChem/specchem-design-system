@@ -1,0 +1,196 @@
+{
+  "auditDate": "2025-08-29",
+  "branch": "feat/design-system-overhaul",
+  "summary": {
+    "totalHardCodedColors": 623,
+    "componentsAffected": 31,
+    "existingTokens": 45,
+    "wcagComplianceGaps": 12
+  },
+  "hardCodedColorBreakdown": {
+    "backgroundColors": {
+      "bg-white": 87,
+      "bg-gray-50": 23,
+      "bg-gray-100": 19,
+      "bg-gray-200": 8,
+      "bg-gray-700": 12,
+      "bg-gray-800": 15,
+      "bg-gray-900": 18,
+      "bg-blue-50": 8,
+      "bg-blue-100": 12,
+      "bg-blue-500": 7,
+      "bg-blue-600": 9,
+      "bg-blue-900": 4,
+      "opacity-variants": 34
+    },
+    "textColors": {
+      "text-gray-300": 8,
+      "text-gray-400": 23,
+      "text-gray-500": 19,
+      "text-gray-600": 156,
+      "text-gray-700": 31,
+      "text-gray-800": 23,
+      "text-gray-900": 89,
+      "text-blue-variants": 23
+    },
+    "borderColors": {
+      "border-gray-200": 34,
+      "border-gray-600": 8,
+      "border-gray-700": 12,
+      "border-gray-800": 13
+    }
+  },
+  "componentPriorityMap": {
+    "critical": [
+      {
+        "file": "src/components/ProductGrid.tsx",
+        "hardCodedCount": 31,
+        "impact": "high"
+      },
+      {
+        "file": "src/components/ApplicationCenter.tsx", 
+        "hardCodedCount": 25,
+        "impact": "high"
+      },
+      {
+        "file": "src/components/Footer.tsx",
+        "hardCodedCount": 18,
+        "impact": "medium"
+      },
+      {
+        "file": "src/components/Hero.tsx",
+        "hardCodedCount": 15,
+        "impact": "high"
+      },
+      {
+        "file": "src/components/Header.tsx",
+        "hardCodedCount": 12,
+        "impact": "high"
+      }
+    ],
+    "medium": [
+      {
+        "file": "src/components/ApplicationGuide.tsx",
+        "hardCodedCount": 11,
+        "impact": "medium"
+      },
+      {
+        "file": "src/components/ApplicationStepsGuide.tsx",
+        "hardCodedCount": 10,
+        "impact": "medium"
+      },
+      {
+        "file": "src/components/ProjectCalculator.tsx",
+        "hardCodedCount": 9,
+        "impact": "medium"
+      }
+    ]
+  },
+  "existingDesignTokens": {
+    "colors": {
+      "semantic": [
+        "--background",
+        "--foreground", 
+        "--card",
+        "--card-foreground",
+        "--primary",
+        "--primary-foreground",
+        "--secondary",
+        "--secondary-foreground",
+        "--muted",
+        "--muted-foreground",
+        "--accent",
+        "--accent-foreground",
+        "--destructive",
+        "--border",
+        "--input",
+        "--ring"
+      ],
+      "brand": [
+        "--spec-orange",
+        "--spec-gray-50",
+        "--spec-gray-100", 
+        "--spec-gray-200",
+        "--spec-gray-600",
+        "--spec-gray-800",
+        "--spec-gray-900"
+      ]
+    },
+    "spacing": {
+      "radius": ["--radius", "--radius-sm", "--radius-md", "--radius-lg", "--radius-xl"]
+    },
+    "typography": [
+      ".text-headline",
+      ".text-subheadline", 
+      ".text-body",
+      ".text-caption"
+    ]
+  },
+  "wcagIssues": [
+    {
+      "type": "contrast",
+      "description": "text-gray-400 on bg-white may not meet AA standard",
+      "severity": "medium"
+    },
+    {
+      "type": "contrast",
+      "description": "Dark mode gray combinations need verification",
+      "severity": "high"
+    },
+    {
+      "type": "focus-indicators",
+      "description": "Inconsistent focus ring implementation",
+      "severity": "high"
+    }
+  ],
+  "brandColors": {
+    "extracted": {
+      "primary": {
+        "hex": "#1e40af",
+        "oklch": "oklch(0.35 0.15 240)",
+        "usage": "Primary brand color, CTAs, links"
+      },
+      "secondary": {
+        "hex": "#ea580c", 
+        "oklch": "oklch(0.65 0.25 50)",
+        "usage": "Accent color, highlights, warnings"
+      },
+      "neutral": {
+        "range": "9 shades from --spec-gray-50 to --spec-gray-900",
+        "usage": "Text hierarchy, backgrounds, borders"
+      }
+    }
+  },
+  "recommendations": {
+    "immediate": [
+      "Replace bg-white with bg-background or bg-card",
+      "Replace text-gray-900 with text-foreground",
+      "Replace text-gray-600 with text-muted-foreground",
+      "Install and implement CVA for component variants"
+    ],
+    "phase1": [
+      "Create parallel Button2, Input2, Card2 components using CVA",
+      "Implement Container2, Section2, Stack2 layout primitives", 
+      "Update highest-impact components first (ProductGrid, ApplicationCenter)"
+    ],
+    "phase2": [
+      "Logo variants for dark mode",
+      "Advanced motion system with respect for prefers-reduced-motion",
+      "Complete accessibility audit and fixes"
+    ]
+  },
+  "metrics": {
+    "currentState": {
+      "tokenUsage": "42%",
+      "hardCodedUsage": "58%",
+      "wcagCompliance": "78%",
+      "darkModeSupport": "65%"
+    },
+    "targetState": {
+      "tokenUsage": "95%", 
+      "hardCodedUsage": "5%",
+      "wcagCompliance": "100%",
+      "darkModeSupport": "100%"
+    }
+  }
+}

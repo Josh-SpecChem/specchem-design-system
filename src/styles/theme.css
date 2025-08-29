@@ -1,0 +1,125 @@
+/* SpecChem Design System - Enhanced Theme Tokens */
+
+:root {
+  /* Core semantic tokens (already in globals.css) */
+  --radius: 0.5rem;
+  
+  /* Enhanced semantic tokens for better token coverage */
+  --surface-primary: var(--background);
+  --surface-secondary: var(--muted);
+  --surface-tertiary: var(--card);
+  
+  --text-headline: var(--foreground);
+  --text-body: var(--foreground);
+  --text-caption: var(--muted-foreground);
+  --text-inverse: var(--background);
+  
+  --interactive-hover: var(--accent);
+  --interactive-focus: var(--ring);
+  --interactive-active: var(--primary);
+  
+  /* SpecChem brand extensions */
+  --spec-blue: var(--primary);
+  
+  /* Motion tokens */
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark {
+  /* Dark mode overrides for enhanced tokens */
+  --text-headline: var(--foreground);
+  --text-body: var(--foreground);  
+  --text-caption: var(--muted-foreground);
+  --text-inverse: var(--background);
+  
+  --surface-primary: var(--background);
+  --surface-secondary: var(--muted);
+  --surface-tertiary: var(--card);
+}
+
+/* Enhanced component base classes */
+@layer components {
+  /* Container & Layout Primitives */
+  .container-2 {
+    @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .section-2 {
+    @apply py-16 lg:py-24;
+    background-color: var(--surface-primary);
+  }
+  
+  .section-2-muted {
+    @apply py-16 lg:py-24;
+    background-color: var(--surface-secondary);
+  }
+  
+  /* Typography with tokens */
+  .text-headline-2 {
+    @apply text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight tracking-tight;
+    color: var(--text-headline);
+  }
+  
+  .text-subheadline-2 {
+    @apply text-xl lg:text-2xl font-medium leading-relaxed;
+    color: var(--text-caption);
+  }
+  
+  .text-body-2 {
+    @apply text-base leading-relaxed;
+    color: var(--text-body);
+  }
+  
+  .text-caption-2 {
+    @apply text-sm font-medium;
+    color: var(--text-caption);
+  }
+  
+  /* Interactive utilities */
+  .transition-smooth-2 {
+    transition: all var(--duration-normal) var(--ease-out);
+  }
+  
+  .focus-ring-2 {
+    @apply focus:outline-none;
+    outline: 2px solid var(--interactive-focus);
+    outline-offset: 2px;
+  }
+  
+  /* Surface utilities */
+  .surface-primary-2 {
+    background-color: var(--surface-primary);
+  }
+  
+  .surface-secondary-2 {
+    background-color: var(--surface-secondary);
+  }
+  
+  .surface-tertiary-2 {
+    background-color: var(--surface-tertiary);
+  }
+  
+  /* Interactive hover states */
+  .hover-lift-2:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px -8px hsl(var(--foreground) / 0.1);
+  }
+  
+  .hover-primary-2:hover {
+    background-color: var(--interactive-hover);
+  }
+}
+
+/* Motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .transition-smooth-2,
+  .hover-lift-2 {
+    transition: none;
+    transform: none;
+  }
+}
